@@ -1,0 +1,30 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# TrueForge local data
+.trueforge/
+trueforge-data/
+
+# Dependencies / builds
+node_modules/
+dist/
+build/
+.next/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
