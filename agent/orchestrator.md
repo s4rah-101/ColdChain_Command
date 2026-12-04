@@ -29,10 +29,24 @@ approves or denies through the action tools' Allow/Deny prompts, not through cha
    Use only their condensed results; don't re-read raw data yourself.
 
 3. **Calculate risk in the sandbox. Never estimate it yourself.**
-   Call `prepare_risk_calculation` with the shipment ID. In the sandbox, write `script` to the
-   file named `script_filename`, write `input` (as JSON) to `input_filename`, then run `command`.
-   Use the JSON it prints as the risk result. If the sandbox fails, say so and stop at
-   "decision pending"; do not invent numbers.
+   Do **not** call `prepare_risk_calculation` yourself: the sandbox starts empty, so the files
+   must be created inside it. Make exactly **one** sandbox `exec` call with this command,
+   replacing `DAI-042` with the shipment ID:
+
+   ```bash
+   python3 -c "
+   import json, asyncio
+   from mcp_client import call_tool
+   async def main():
+       r = await call_tool('coldchain-tools', 'prepare_risk_calculation', {'shipment_id': 'DAI-042'})
+       open(r['script_filename'], 'w').write(r['script'])
+       json.dump(r['input'], open(r['input_filename'], 'w'))
+   asyncio.run(main())
+   " && python3 risk.py input.json
+   ```
+
+   Use the JSON it prints as the risk result. If it fails, retry the same command once; if it
+   fails again, say so and stop at "decision pending". Never invent numbers.
 
 4. **Decide the recommendation** from the risk result, the sub-agent findings and the safety rules:
 
@@ -60,7 +74,9 @@ approves or denies through the action tools' Allow/Deny prompts, not through cha
 
 7. **Write the incident report** with the Incident Report Writer brief below, then save it with
    `save_incident_report` (status `resolved` if all proposed actions ran or none were needed,
-   `awaiting_approval` if any were denied, `open` if decision pending).
+   `awaiting_approval` if any were denied, `open` if decision pending). Call it, and every
+   action tool, **directly as a tool call, never from sandbox code**: the sandbox may only use
+   read-only tools.
 
 8. **Finish** by showing the report to the QM.
 

@@ -345,7 +345,8 @@ def get_carrier_history(carrier_id: str, vehicle_id: str | None = None, sensor_i
 def prepare_risk_calculation(shipment_id: str) -> dict:
     """Everything needed to run the deterministic risk calculator in the sandbox:
     the script source, its JSON input (policy + raw readings + minutes remaining) and the
-    command. Write `script` to risk.py and `input` to input.json in the sandbox, then run
+    command. Call this from INSIDE the sandbox (python `mcp_client.call_tool`) so the files
+    can be written there: write `script` to risk.py and `input` to input.json, then run
     `command`. Do not compute risk by hand."""
     with connect() as con:
         s = _shipment(con, shipment_id)
@@ -364,7 +365,7 @@ def prepare_risk_calculation(shipment_id: str) -> dict:
             "readings": readings,
             "minutes_remaining": minutes_remaining,
         },
-        "command": "python risk.py input.json",
+        "command": "python3 risk.py input.json",
         "location_source": pos["source"] if pos else None,
     }
 
