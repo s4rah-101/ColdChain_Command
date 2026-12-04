@@ -176,6 +176,7 @@ All tools take `shipment_id` unless stated. Everything comes from the SQLite dat
 | `find_storage_hubs` | `shipment_id`, `pallets_needed` | list: hub_id, name, distance_km, direction (ahead/behind), eta_min, free_pallets, accepts_dairy, open_now |
 | `get_policy` | `sku` or `category` | the policy rules above, with `synthetic: true` **or** `{error: "NOT_FOUND"}` |
 | `get_carrier_history` | `carrier_id`, optional `vehicle_id`, `sensor_id` | reefer_faults_60d, sensor_faults_quarter, avg_delay_min, recent incidents |
+| `prepare_risk_calculation` | `shipment_id` | the risk script source + its JSON input (policy, raw readings, minutes remaining) + the command to run it in the sandbox |
 | `save_incident_report` | `shipment_id`, `report` (markdown), `risk_level`, `decision` | `{incident_id}`; used by the report writer |
 
 > `get_temperature_readings` returning a **summary by default** is the *Context Engineering* capability:
