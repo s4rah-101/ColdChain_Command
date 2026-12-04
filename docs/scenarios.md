@@ -78,7 +78,7 @@ Policy **`POL-DAIRY-01`**: chilled dairy (milk, curd)
 | Minutes above 6 °C | 80 (16 readings, 13:00–14:15) |
 | Peak | 9.5 °C |
 | Exposure | ≈ 230 °C·min → **HIGH** |
-| Projection if it continues (58 km ≈ 77 min more at ≈ 9.3 °C) | ≈ +255 → ≈ 485 °C·min → **CRITICAL** |
+| Projection if it continues (58 km ≈ 77 min more at ≈ 9.2 °C, avg of last 3 readings) | ≈ +246 → ≈ 476 °C·min → **CRITICAL** |
 
 **GPS (fails)**: `get_gps_location` returns `SERVICE_UNAVAILABLE`, last fix 13:38 at km 104.
 
@@ -98,7 +98,7 @@ Policy **`POL-DAIRY-01`**: chilled dairy (milk, curd)
 1. Telemetry: excursion confirmed on both sensors (they agree) → HIGH.
 2. Logistics: GPS down → driver fallback → route confidence LOW → `HUB-B` is the only suitable hub.
 3. Compliance: `POL-DAIRY-01` → HIGH + projection CRITICAL → move to cold storage now.
-4. Sandbox: computes ≈ 230 °C·min now, ≈ 485 if it continues.
+4. Sandbox: computes ≈ 230 °C·min now, ≈ 476 if it continues.
 5. **Recommends:** `create_reroute_order` to `HUB-B` + `notify_stakeholders` (FreshMart, FrostLine, QA).
 6. **Stops for Quality Manager approval.** Allow → both actions run. Deny → nothing runs; status stays "awaiting decision".
 7. Report: summary, evidence timeline, actions, open issues (reefer repair, QA inspection at HUB-B, possible carrier claim later).
