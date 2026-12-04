@@ -240,7 +240,8 @@ def get_driver_status(shipment_id: str) -> dict:
             "vehicle_status": details.get("vehicle_status"),
             "reefer_status": details.get("reefer_status"),
             "note": details.get("note"),
-            "route_confidence": "LOW",
+            # Only matters when GPS has failed and this report is used for location.
+            "route_confidence_if_used_for_location": "LOW",
         }
         if km_remaining is not None:
             out["minutes_remaining_est"], out["eta_est"] = _eta(s["as_of"], km_remaining)

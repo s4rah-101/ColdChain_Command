@@ -60,3 +60,10 @@ Then sync the agent with tools: `npm run agent:sync -- --no-memory`
 ```powershell
 .\.venv\Scripts\python.exe -m unittest mcp-tools/test_tools.py -v
 ```
+
+Run a whole scenario through the agent (waits out free-tier rate limits, answers approvals):
+
+```powershell
+.\scripts\run-scenario.ps1 -Shipment DAI-017
+.\scripts\run-scenario.ps1 -Shipment DAI-042 -Approval deny
+```
