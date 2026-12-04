@@ -28,5 +28,5 @@ outcome of every action (executed with action_id, or denied).
 _Synthetic demo data and policy. Decision support only; final food-safety decisions rest with the Quality Manager._
 ```
 
-**Then** call `save_incident_report` with the markdown, the risk level, the decision
+**Then** call `save_incident_report` directly as a tool call (not from sandbox code) with the markdown, the risk level, the decision
 (`continue` | `reroute` | `quarantine` | `hold_inspect` | `decision_pending`) and the status.
