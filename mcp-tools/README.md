@@ -29,7 +29,14 @@ Locally you can leave it empty: the server only listens on your own machine.
 
 ## Connect to TrueForge
 
-Settings → Connectors → **Add MCP Server**
+TrueForge blocks connectors that point at `localhost` ("Outbound URL blocked for host
+"localhost"") unless the host is in `OUTBOUND_URL_ALLOWED_HOSTS`. Start TrueForge with:
+
+```powershell
+.\scripts\start-trueforge.ps1
+```
+
+which allows only `localhost` / `127.0.0.1`. Then Settings → Connectors → **Add MCP Server**
 - Name: **`coldchain-tools`** (must match `agent/manifests/coldchain-command.json`)
 - URL: `http://localhost:8000/mcp`
 - Auth: none, or Header `Authorization: Bearer <MCP_TOOLS_TOKEN>` if you set one
