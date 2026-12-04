@@ -108,6 +108,13 @@ npm run agent:sync -- --no-tools
 
 (drop `--no-tools` once step 4 is done). Use `-- --dry-run` to see the payload without sending it.
 
+**Memory needs Zep.** TrueForge's only memory provider is Zep: create an API key at Zep Cloud,
+then Settings → Memory → Zep → paste key → Save. Until then add `--no-memory`:
+
+```powershell
+npm run agent:sync -- --no-tools --no-memory
+```
+
 ## Daily workflow
 
 1. Change the agent in the repo (`agent/*.md`, `agent/manifests/*.json`) on a feature branch.
