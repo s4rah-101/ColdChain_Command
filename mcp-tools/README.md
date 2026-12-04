@@ -19,6 +19,8 @@ python data/generators/generate.py
 ```
 
 Serves `http://127.0.0.1:8000/mcp` (streamable HTTP). Leave the terminal open.
+Port is `MCP_PORT` in `.env` (default 8000). If 8000 is busy, set e.g. `MCP_PORT=8010` and use
+that port in the TrueForge connector URL.
 If `MCP_TOOLS_TOKEN` is set in `.env`, every request must send `Authorization: Bearer <token>`.
 Locally you can leave it empty: the server only listens on your own machine.
 
@@ -27,7 +29,14 @@ Locally you can leave it empty: the server only listens on your own machine.
 
 ## Connect to TrueForge
 
-Settings → Connectors → **Add MCP Server**
+TrueForge blocks connectors that point at `localhost` ("Outbound URL blocked for host
+"localhost"") unless the host is in `OUTBOUND_URL_ALLOWED_HOSTS`. Start TrueForge with:
+
+```powershell
+.\scripts\start-trueforge.ps1
+```
+
+which allows only `localhost` / `127.0.0.1`. Then Settings → Connectors → **Add MCP Server**
 - Name: **`coldchain-tools`** (must match `agent/manifests/coldchain-command.json`)
 - URL: `http://localhost:8000/mcp`
 - Auth: none, or Header `Authorization: Bearer <MCP_TOOLS_TOKEN>` if you set one
