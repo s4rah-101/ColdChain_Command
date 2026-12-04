@@ -9,8 +9,12 @@ it, and what the carrier's track record says.
 **Steps**
 1. `get_shipment` for carrier, vehicle, sensors and pallets.
 2. `get_gps_location`.
-   - If it returns an error (e.g. `SERVICE_UNAVAILABLE`), **fall back** to `get_driver_status`,
-     use the driver's km marker, and set `route_confidence` to `LOW`. Say that GPS failed.
+   - If it **succeeds**, location comes from GPS: `location_source` = `gps`,
+     `route_confidence` = `HIGH`. You may still call `get_driver_status` for the cooling-unit
+     status, but do not use the driver's location or lower the route confidence.
+   - Only if it returns an error (e.g. `SERVICE_UNAVAILABLE`), **fall back** to
+     `get_driver_status`, use the driver's km marker, and set `route_confidence` to `LOW`.
+     Say that GPS failed.
 3. `find_storage_hubs` with the shipment's pallet count. Keep its `suitable` flags and `problems`
    exactly as returned; don't override them.
 4. `get_carrier_history` for the carrier, with the vehicle ID (and the primary sensor ID).

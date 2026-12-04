@@ -65,7 +65,7 @@ class ReadTools(unittest.TestCase):
         d = t.get_driver_status("DAI-042")
         self.assertEqual(d["km_marker"], 112.0)
         self.assertEqual(d["km_remaining_est"], 58.0)
-        self.assertEqual(d["route_confidence"], "LOW")
+        self.assertEqual(d["route_confidence_if_used_for_location"], "LOW")
         self.assertIn("E4", d["reefer_status"])
 
     def test_hubs_only_hub_b_suitable(self):
