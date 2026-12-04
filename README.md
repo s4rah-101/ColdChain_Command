@@ -30,4 +30,6 @@ Tool Approval · Sub-agents · Memory · Context Engineering · MCP Tools & Skil
 
 ## Setup
 
-Each teammate runs TrueForge locally. Copy `.env.example` to `.env` and fill in your own keys. Never commit keys, `.env`, local databases or TrueForge local data.
+The team shares one TrueForge instance hosted on Railway, with Okta login. The agent is defined in `agent/` and pushed to TrueForge with `npm run agent:sync`. See [docs/shared-trueforge-setup.md](docs/shared-trueforge-setup.md).
+
+Copy `.env.example` to `.env` and fill in your own values. Never commit keys, tokens, `.env`, local databases or TrueForge local data.

@@ -1,0 +1,36 @@
+{
+  "name": "coldchain-command",
+  "description": "Resolves temperature excursions in dairy shipments: gathers evidence with sub-agents, computes risk in a sandbox, recommends continue/reroute/quarantine, and waits for Quality Manager approval before any action.",
+  "manifest": {
+    "model": {
+      "type": "fixed",
+      "name": "${AGENT_MODEL}",
+      "params": { "temperature": 0.2 }
+    },
+    "instructions": "${INSTRUCTIONS}",
+    "mcp_servers": [
+      {
+        "name": "coldchain-tools",
+        "enable_tools": ["@all"],
+        "require_approval_for_tools": [
+          "create_reroute_order",
+          "quarantine_batch",
+          "release_shipment",
+          "send_claim_notification",
+          "send_insurer_notification",
+          "notify_stakeholders"
+        ]
+      }
+    ],
+    "config": {
+      "sandbox": { "enabled": true, "environment_name": "trueforge-sandbox-env" },
+      "dynamic_sub_agents": { "enabled": true },
+      "memory": { "enabled": true },
+      "context_management": {
+        "compaction": { "enabled": true },
+        "large_tool_response": { "enabled": true }
+      },
+      "ask_user_questions": { "enabled": true }
+    }
+  }
+}
