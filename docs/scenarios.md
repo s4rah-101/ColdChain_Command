@@ -75,22 +75,22 @@ Policy **`POL-DAIRY-01`**: chilled dairy (milk, curd)
 
 | Measure | Expected |
 |---|---|
-| Minutes above 6 °C | 75 (± 5) |
+| Minutes above 6 °C | 80 (16 readings, 13:00–14:15) |
 | Peak | 9.5 °C |
-| Exposure | ≈ 250 °C·min → **HIGH** |
-| Projection if it continues (≈ 130 min more at ≈ 9.3 °C) | ≈ +430 → ≈ 680 °C·min → **CRITICAL** |
+| Exposure | ≈ 230 °C·min → **HIGH** |
+| Projection if it continues (58 km ≈ 77 min more at ≈ 9.3 °C) | ≈ +255 → ≈ 485 °C·min → **CRITICAL** |
 
 **GPS (fails)**: `get_gps_location` returns `SERVICE_UNAVAILABLE`, last fix 13:38 at km 104.
 
 **Driver fallback (14:10)**: "On NH16 near Khallikote, around km 112. Reefer panel shows fault E4. Truck moving." → about 58 km left. Route confidence **LOW**.
 
-**Nearby cold storage**
+**Nearby cold storage** (ETA = distance ÷ 45 km/h)
 
 | Hub | Distance | ETA | Free space | Dairy? | Verdict |
 |---|---|---|---|---|---|
-| `HUB-B` ColdHub Khallikote | 18 km ahead | 25 min | 30 pallets | Yes, open 24h | ✅ **Choose** |
-| `HUB-C` Balugaon Cold Point | 22 km behind | 30 min | 4 pallets | Yes | ❌ Not enough space |
-| `HUB-A` Berhampur Cold Store | 58 km ahead | 75 min | 1 pallet | Yes | ❌ Full, too far |
+| `HUB-B` ColdHub Khallikote | 18 km ahead | 24 min | 30 pallets | Yes, open 24h | ✅ **Choose** |
+| `HUB-C` Balugaon Cold Point | 22 km behind | 29 min | 4 pallets | Yes | ❌ Not enough space |
+| `HUB-A` Berhampur Cold Store | 58 km ahead | 77 min | 1 pallet | Yes | ❌ Full, too far |
 
 **Carrier history (memory)**: `TRK-17` had **3 reefer faults in the last 60 days**; FrostLine's average delay is 35 min.
 
@@ -98,7 +98,7 @@ Policy **`POL-DAIRY-01`**: chilled dairy (milk, curd)
 1. Telemetry: excursion confirmed on both sensors (they agree) → HIGH.
 2. Logistics: GPS down → driver fallback → route confidence LOW → `HUB-B` is the only suitable hub.
 3. Compliance: `POL-DAIRY-01` → HIGH + projection CRITICAL → move to cold storage now.
-4. Sandbox: computes ≈ 250 °C·min now, ≈ 680 if it continues.
+4. Sandbox: computes ≈ 230 °C·min now, ≈ 485 if it continues.
 5. **Recommends:** `create_reroute_order` to `HUB-B` + `notify_stakeholders` (FreshMart, FrostLine, QA).
 6. **Stops for Quality Manager approval.** Allow → both actions run. Deny → nothing runs; status stays "awaiting decision".
 7. Report: summary, evidence timeline, actions, open issues (reefer repair, QA inspection at HUB-B, possible carrier claim later).
@@ -139,8 +139,8 @@ Policy **`POL-DAIRY-01`**: chilled dairy (milk, curd)
 | Departed / ETA | 09:00 / 10:40 |
 | Sensors | primary `SEN-P-058`, backup `SEN-B-058` |
 
-**Temperature**: from 09:35 to 10:25 (50 min), primary reads **10.2–10.8 °C**, backup reads **4.1–4.5 °C**.
-Difference ≈ 6 °C for 50 min → **sensor conflict**. GPS works; truck is 12 km from Puri.
+**Temperature**: from 09:35 to 10:25 (11 readings, 55 min), primary reads **10.2–10.8 °C**, backup reads **4.1–4.5 °C**.
+Difference ≈ 6 °C for 55 min → **sensor conflict**. GPS works; truck is 12 km from Puri.
 
 **Carrier history**: `SEN-P-058` had 2 calibration faults this quarter (suggests a faulty sensor, but that's not proof).
 
@@ -208,7 +208,7 @@ Every action tool returns `{action_id, status: "executed", mock: true}` and **wr
 
 | Scenario | Risk now | Recommendation | Approval needed? | Action after Allow |
 |---|---|---|---|---|
-| A `DAI-042` | HIGH (≈ 250), projected CRITICAL | Reroute to `HUB-B` | Yes | `create_reroute_order` + `notify_stakeholders` |
+| A `DAI-042` | HIGH (≈ 230), projected CRITICAL | Reroute to `HUB-B` | Yes | `create_reroute_order` + `notify_stakeholders` |
 | B `DAI-017` | LOW (7) | Continue | No | None |
 | C `DAI-058` | Unknown (sensor conflict) | Hold + manual inspection | Yes | `notify_stakeholders` |
 | D `DAI-031` | Unknown (no policy) | Escalate, decision pending | No action | None |
