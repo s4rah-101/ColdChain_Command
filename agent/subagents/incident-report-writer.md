@@ -1,15 +1,32 @@
-# Incident Report Writer
+# Sub-agent brief: Incident Report Writer
 
-**Role:** Writes the final incident report (readable in under 2 minutes) and the audit trail.
+**Job:** Write the final incident report. A Quality Manager must be able to read it in **under
+two minutes** (about 250 words). Use only facts already gathered; no new tool calls except saving.
 
-## Instructions
+**Give it:** the three sub-agent results, the sandbox risk result, the recommendation, and the
+outcome of every action (executed with action_id, or denied).
 
-_TODO_
+**Template (markdown):**
 
-## Tools
+```markdown
+# Incident <shipment_id>: <one-line outcome>
 
-_TODO_
+**Decision:** <continue / reroute to HUB-x / quarantine / hold & inspect / decision pending>
+**Risk:** <LOW/HIGH/CRITICAL/UNKNOWN> (<degree-minutes> °C·min, peak <x> °C; if continued: <projection>)
+**Route confidence:** <HIGH (GPS) / LOW (driver report)>
 
-## Structured output
+## Evidence timeline
+- <time> <event>  (4–6 lines)
 
-_TODO: JSON schema in `agent/schemas/`._
+## Actions
+| Action | Status | Approved by | ID |
+|---|---|---|---|
+
+## Open issues
+- <what still needs a human: repair, inspection, claim, missing policy...>
+
+_Synthetic demo data and policy. Decision support only; final food-safety decisions rest with the Quality Manager._
+```
+
+**Then** call `save_incident_report` with the markdown, the risk level, the decision
+(`continue` | `reroute` | `quarantine` | `hold_inspect` | `decision_pending`) and the status.

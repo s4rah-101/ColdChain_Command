@@ -19,6 +19,8 @@ python data/generators/generate.py
 ```
 
 Serves `http://127.0.0.1:8000/mcp` (streamable HTTP). Leave the terminal open.
+Port is `MCP_PORT` in `.env` (default 8000). If 8000 is busy, set e.g. `MCP_PORT=8010` and use
+that port in the TrueForge connector URL.
 If `MCP_TOOLS_TOKEN` is set in `.env`, every request must send `Authorization: Bearer <token>`.
 Locally you can leave it empty: the server only listens on your own machine.
 
