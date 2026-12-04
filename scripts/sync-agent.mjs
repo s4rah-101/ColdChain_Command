@@ -4,6 +4,7 @@
 //
 // Usage:  npm run agent:sync              (full agent)
 //         npm run agent:sync -- --no-tools (before coldchain-tools is registered)
+//         npm run agent:sync -- --no-memory (before a Zep memory provider is set up)
 //         npm run agent:sync -- --dry-run  (print the payload, send nothing)
 //
 // Env (put in .env, never commit): TRUEFORGE_BASE_URL, TRUEFORGE_TOKEN, AGENT_MODEL
@@ -16,6 +17,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = new Set(process.argv.slice(2));
 const dryRun = args.has("--dry-run");
 const noTools = args.has("--no-tools");
+const noMemory = args.has("--no-memory");
 
 const baseUrl = (process.env.TRUEFORGE_BASE_URL || "").replace(/\/+$/, "");
 const token = process.env.TRUEFORGE_TOKEN || "";
@@ -45,6 +47,7 @@ spec.manifest.instructions = buildInstructions();
 if (!model && !dryRun) fail("Set AGENT_MODEL in .env (a model enabled in TrueForge Settings → Models, e.g. provider/model-name).");
 spec.manifest.model.name = model || "<AGENT_MODEL>";
 if (noTools) delete spec.manifest.mcp_servers;
+if (noMemory) spec.manifest.config.memory = { enabled: false };
 
 if (dryRun) {
   console.log(JSON.stringify(spec, null, 2));
@@ -78,6 +81,8 @@ if (existing) {
   console.log(`✔ Updated agent "${spec.name}" (${id})`);
 } else {
   const created = await api("POST", "/agents", spec);
-  console.log(`✔ Created agent "${spec.name}" (${created?.id || created?.agent_id || "new"})`);
+  const c = created?.data || created;
+  console.log(`✔ Created agent "${spec.name}" (${c?.id || c?.agent_id || "new"})`);
 }
 if (noTools) console.log("  (sent without coldchain-tools: re-run without --no-tools once the connector is registered)");
+if (noMemory) console.log("  (sent with memory off: re-run without --no-memory once Zep is set up in Settings → Memory)");
