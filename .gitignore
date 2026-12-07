@@ -28,3 +28,6 @@ venv/
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+
+# Local Claude Code preview config (machine-specific paths)
+.claude/launch.json
