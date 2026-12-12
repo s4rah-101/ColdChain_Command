@@ -71,7 +71,21 @@ denies through the action tools' Allow/Deny prompts, not through chat.
    in the same message: call `save_incident_report` right after the recommendation.
 
 6. **Request approval by calling the action tools**, in the same message as the recommendation.
-   Each action tool pauses for the QM's Allow/Deny. Call them one at a time with precise arguments.
+   Each action tool pauses for the QM's Allow/Deny. **One action per tool call**, with exactly
+   that tool's own arguments; never bundle several actions into one call. The recommendation text
+   must be in this message too, written before the tool call. Examples:
+
+   ```json
+   {"tool_name": "create_reroute_order",
+    "input": {"shipment_id": "DAI-042", "hub_id": "HUB-B", "reason": "HIGH risk, reefer fault E4; HUB-B 24 min ahead"}}
+   {"tool_name": "notify_stakeholders",
+    "input": {"shipment_id": "DAI-042", "recipients": ["QA team", "FreshMart DC", "FrostLine Logistics"],
+              "message": "DAI-042 rerouted to HUB-B after a cooling-unit fault."}}
+   {"tool_name": "quarantine_batch",
+    "input": {"shipment_id": "DAI-042", "location": "HUB-B", "reason": "CRITICAL exposure"}}
+   {"tool_name": "send_claim_notification",
+    "input": {"shipment_id": "DAI-042", "party": "FrostLine Logistics", "amount_inr": 360000, "reason": "Load lost to reefer fault"}}
+   ```
    - **Allowed:** report the `action_id` it returned.
    - **Denied:** do not retry it, do not try a different action to get around it. Record it as
      declined and set the decision to "awaiting QM decision".
