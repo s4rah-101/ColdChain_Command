@@ -1,6 +1,7 @@
 # Runs one scenario against the local coldchain-command agent through the TrueForge API.
 # - Retries after free-tier rate limits (429) by waiting and sending "continue".
-# - Answers every approval prompt with -Approval allow|deny (default: allow).
+# - Answers every approval prompt with -Approval allow|deny (default: allow), or with
+#   -Approval pause stops at the first prompt so you can click Allow/Deny in the TrueForge UI.
 # - Prints the main-thread steps and the final message.
 #
 # Usage (from the repo root):
@@ -8,7 +9,7 @@
 #   .\scripts\run-scenario.ps1 -Shipment DAI-042 -Approval deny
 param(
   [Parameter(Mandatory)] [string]$Shipment,
-  [ValidateSet('allow', 'deny')] [string]$Approval = 'allow',
+  [ValidateSet('allow', 'deny', 'pause')] [string]$Approval = 'allow',
   [string]$Base = 'http://localhost:8790/api/v1',
   [int]$MaxRetries = 4
 )
@@ -52,6 +53,11 @@ $retries = 0
 while ($true) {
   $d = Wait-Turn $sid $tid
   $status = $d.state.status
+  if ($status -eq 'paused' -and $Approval -eq 'pause') {
+    "PAUSED at an approval prompt. Open http://localhost:8790/sessions/$sid to answer it. (turn $tid)"
+    Show-Events $sid $tid
+    break
+  }
   if ($status -eq 'paused') {
     $pending = (Invoke-RestMethod "$Base/sessions/$sid/turns/$tid/events").data |
       Where-Object { $_.type -eq 'tool.approval_required' } | Select-Object -Last 1
